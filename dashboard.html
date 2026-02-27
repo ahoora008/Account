@@ -1,0 +1,946 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <title>پنل کاربری</title>
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+
+    <!-- Bootstrap -->
+    <link rel="stylesheet"
+          href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css">
+
+    <!-- Libraries Stylesheet (استایل کتابخانه‌ها | Libraries Styles) -->
+    <link href="{% static 'lib/animate/animate.min.css' %}" rel="stylesheet">
+    <link href="{% static 'lib/owlcarousel/assets/owl.carousel.min.css' %}" rel="stylesheet">
+
+    <!-- Customized Bootstrap Stylesheet (بوت‌استرپ سفارشی | Custom Bootstrap) -->
+    <link href="{% static 'css/style.css' %}" rel="stylesheet">
+
+    <style>
+        :root {
+            --dark: #343a40;
+            --yellow: #ffc107;
+            --white: #ffffff;
+        }
+
+        body {
+            background-color: #f5f5f5;
+            font-family: Tahoma, sans-serif;
+            direction: rtl;
+            text-align: right;
+        }
+
+        .row, .container, .container-fluid {
+            direction: rtl;
+        }
+
+        .d-flex {
+            flex-direction: row-reverse;
+        }
+
+        /* ===== Topbar ===== */
+        .topbar {
+            background-color: var(--dark);
+            color: var(--white);
+            font-size: 14px;
+        }
+
+        .topbar a {
+            color: var(--white);
+            margin-left: 15px;
+        }
+
+        .topbar a:hover {
+            color: var(--yellow);
+        }
+
+        /* ===== Navbar ===== */
+        .bg-dark {
+            background-color: var(--dark) !important;
+        }
+
+        .navbar-dark .nav-link {
+            color: #ddd;
+        }
+
+        .navbar-dark .nav-link:hover {
+            color: var(--yellow);
+        }
+
+        /* Dropdown */
+        .dropdown-menu {
+            background-color: var(--dark);
+        }
+
+        .dropdown-item {
+            color: var(--white);
+        }
+
+        .dropdown-item:hover {
+            background-color: rgba(255,193,7,.15);
+            color: var(--yellow);
+        }
+
+        /* Icons */
+        .fa {
+            color: var(--yellow) !important;
+        }
+
+        /* ===== Sidebar ===== */
+        .sidebar {
+            background-color: var(--dark);
+        }
+
+        .sidebar .list-group-item {
+            background: transparent;
+            color: var(--white);
+            border: none;
+        }
+
+        .sidebar .list-group-item:hover {
+            background-color: rgba(255,193,7,.15);
+        }
+
+        .sidebar .list-group-item.active {
+            background-color: var(--yellow);
+            color: #000;
+            font-weight: bold;
+        }
+
+        /* ===== Cards ===== */
+        .card {
+            border: none;
+        }
+
+        .card-header {
+            background-color: var(--dark);
+            color: var(--white);
+            font-weight: bold;
+        }
+
+        .card-body {
+            background-color: var(--white);
+        }
+
+        /* ===== Buttons ===== */
+        .btn,
+        .btn-primary {
+            background-color: var(--yellow) !important;
+            font-weight: bold;
+        }
+
+        .btn:hover {
+            background-color: #e0aa06 !important;
+        }
+
+        /* ===== Footer ===== */
+        .footer,
+        .container-fluid.bg-dark {
+            background-color: var(--dark) !important;
+            color: #ccc;
+        }
+
+        .footer h5,
+        h5 {
+            color: var(--yellow);
+        }
+
+        .footer a,
+        .text-secondary {
+            color: #ccc !important;
+        }
+
+        .footer a:hover {
+            color: var(--yellow) !important;
+        }
+
+        /* Newsletter input */
+        .form-control {
+            border-radius: 0;
+        }
+
+        /* Remove blue links */
+        a {
+            color: inherit;
+        }
+
+
+        .pagination .page-link {
+            color: #000;
+            text-align: center;
+        }
+
+        .pagination .page-item.active .page-link {
+            background-color: #ffc107;
+            border-color: #ffc107;
+            color: #000;
+        }
+        :root {
+            --brand-yellow: #FFC107;      /* زرد طلایی صنعتی */
+            --brand-dark: #1A1A1B;        /* مشکی کربنی */
+            --brand-grey: #4A4A4A;        /* خاکستری متالیک */
+            --transition-speed: 0.4s;
+        }
+
+        .premium-logo-container {
+            display: inline-block;
+            padding: 10px; /* کمی پدینگ بیشتر برای فضای تنفس لوگو */
+            direction: rtl;
+        }
+
+        .brand-anchor {
+            display: flex;
+            align-items: center;
+            text-decoration: none !important;
+            gap: 15px; /* فاصله بین آیکون و متن کمی بیشتر شد (Gap) */
+        }
+
+        /* طراحی چرخ‌دنده صنعتی - اندازه از 55 به 65 تغییر کرد */
+        .brand-icon-box {
+            position: relative;
+            width: 65px;
+            height: 65px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0; /* جلوگیری از تغییر سایز آیکون در صفحات کوچک */
+        }
+
+        .industrial-gear {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: var(--brand-yellow);
+            clip-path: polygon(30% 0%, 70% 0%, 100% 30%, 100% 70%, 70% 100%, 30% 100%, 0% 70%, 0% 30%);
+            animation: gear-rotate 10s linear infinite;
+        }
+
+        .gear-inner {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 70%;
+            height: 70%;
+            background: var(--brand-dark);
+            clip-path: polygon(30% 0%, 70% 0%, 100% 30%, 100% 70%, 70% 100%, 30% 100%, 0% 70%, 0% 30%);
+        }
+
+        .gear-letter {
+            position: relative;
+            color: var(--brand-yellow);
+            font-family: 'Arial Black', sans-serif;
+            font-size: 26px; /* از 22 به 26 تغییر کرد */
+            font-weight: 900;
+            z-index: 2;
+        }
+
+        /* تایپوگرافی (Typography) */
+        .brand-content {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .main-brand-name {
+            margin: 0;
+            padding: 0;
+            display: flex;
+            gap: 8px;
+            align-items: baseline;
+            line-height: 1.2;
+        }
+
+        .word-prefix {
+            font-size: 24px; /* از 20 به 24 تغییر کرد */
+            font-weight: 300;
+            color: var(--brand-grey);
+        }
+
+        .word-suffix {
+            font-size: 42px; /* از 32 به 42 تغییر کرد - Bold & Large */
+            font-weight: 900;
+            color: var(--brand-dark);
+            text-transform: uppercase;
+            letter-spacing: -1px;
+        }
+
+        /* استایل شعار (Tagline) */
+        .brand-tagline {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: -2px;
+        }
+
+        .tagline-text {
+            font-size: 14px; /* از 11 به 14 تغییر کرد تا خواناتر شود */
+            font-weight: 700;
+            color: #666; /* کمی تیره تر برای تضاد بیشتر */
+            white-space: nowrap;
+        }
+
+        .tagline-line {
+            height: 2px;
+            flex-grow: 1;
+            background: linear-gradient(to left, var(--brand-yellow), transparent);
+        }
+
+        /* Animation remains the same */
+        @keyframes gear-rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .brand-anchor:hover .industrial-gear {
+            background: #000;
+            animation-duration: 3s;
+        }
+
+        .brand-anchor:hover .word-suffix {
+            color: var(--brand-yellow);
+            text-shadow: 2px 2px 0px var(--brand-dark);
+            transition: var(--transition-speed);
+        }
+
+        .mobile-support .support-title {
+            display: block;
+            font-weight: 600;
+        }
+
+        .mobile-support .support-phone {
+            font-weight: 800;
+            color: #000;
+        }
+
+
+        .search-box {
+            position: relative;
+            display: flex;
+            align-items: center;
+            width: 320px;
+            direction: rtl;
+        }
+
+        /* input */
+        .search-box .form-control {
+            height: 42px;
+            padding-right: 12px;
+            padding-left: 0;
+            border-radius: 0 6px 6px 0;
+            border-left: none;
+        }
+
+        /* دکمه ذره‌بین */
+        .search-btn {
+            width: 44px;
+            height: 42px;
+            background: var(--yellow);
+            border: 1px solid var(--yellow);
+            border-radius: 6px 0 0 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            color: var(--dark);
+        }
+
+        /* hover */
+        .search-btn:hover {
+            background: #e0a800;
+        }
+
+        /* focus input */
+        .search-box .form-control:focus {
+            box-shadow: none;
+            border-color: var(--yellow);
+        }
+
+        .search-results {
+            position: absolute;
+            top: 100%;
+            right: 0;
+            left: 0;
+            background: #fff;
+            border: 1px solid #ddd;
+            border-top: none;
+            max-height: 320px;
+            overflow-y: auto;
+            display: none;
+        }
+
+        .search-item {
+            display: flex;
+            align-items: center;
+            padding: 10px;
+            gap: 10px;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .search-item:hover {
+            background: #f8f9fa;
+        }
+
+        .search-item img {
+            width: 50px;
+            height: 50px;
+            object-fit: cover;
+        }
+
+        .search-item .info {
+            flex: 1;
+        }
+
+        .search-item .info h6 {
+            margin: 0;
+            font-size: 14px;
+        }
+
+        .search-item .info span {
+            font-size: 13px;
+            color: #ffc107;
+        }
+
+        /* ===== Logo + Search Responsive Control ===== */
+
+        @media (max-width: 991px) {
+            .premium-logo-container {
+                transform: scale(0.85); /* کوچیک‌سازی کلی */
+                transform-origin: right center;
+            }
+            .logo-search-row {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .premium-logo-container {
+                justify-content: center;
+            }
+
+            .brand-anchor {
+                justify-content: center;
+            }
+
+            .brand-content {
+                text-align: center;
+            }
+
+            .search-box {
+                width: 80%;
+                margin: 10px 0;
+            }
+
+            .col-lg-4.text-right {
+                text-align: center !important;
+            }
+        }
+    </style>
+</head>
+
+
+
+<body>
+<!-- ================== Topbar Start ================== -->
+<div class="container-fluid topbar-wrapper">
+    <div class="row topbar align-items-center px-xl-5">
+
+        <!-- لینک‌های اطلاعاتی -->
+        <div class="col-lg-6 d-none d-lg-flex topbar-left">
+            <div class="topbar-links">
+                <a href="#">درباره ما</a>
+                <a href="#">تماس با ما</a>
+                <a href="#">راهنما</a>
+                <a href="#">سؤالات متداول</a>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<!-- ================== Logo & Search ================== -->
+<div class="container-fluid bg-light py-3">
+    <div class="row align-items-center px-xl-5 logo-search-row">
+
+        <!-- لوگو -->
+        <div class="col-lg-4 text-lg-start text-center">
+            <div class="premium-logo-container">
+                <a href="/" class="brand-anchor">
+                    <div class="brand-icon-box">
+                        <div class="industrial-gear">
+                            <div class="gear-inner"></div>
+                        </div>
+                        <span class="gear-letter">O</span>
+                    </div>
+
+                    <div class="brand-content">
+                        <h1 class="main-brand-name">
+                            <span class="word-prefix">ابزار</span>
+                            <span class="word-suffix">نوشادی</span>
+                        </h1>
+                        <div class="brand-tagline">
+                            <span class="tagline-text">مرجع ابزارهای حرفه‌ای</span>
+                            <div class="tagline-line"></div>
+                        </div>
+                    </div>
+                </a>
+            </div>
+        </div>
+
+        <!-- سرچ -->
+        <div class="col-lg-4">
+            <div class="search-box mx-auto">
+                <input
+                        type="text"
+                        id="live-search-input"
+                        class="form-control"
+                        placeholder="جستجوی محصول..."
+                        autocomplete="off"
+                >
+                <button class="search-btn" type="submit">
+                    <i class="fas fa-search"></i>
+                </button>
+                <div id="live-search-results" class="search-results"></div>
+            </div>
+        </div>
+
+        <!-- پشتیبانی -->
+        <div class="col-lg-4 text-lg-end text-center support-box">
+            <p class="m-0">پشتیبانی مشتریان</p>
+            <h5 class="m-0">+012 345 6789</h5>
+        </div>
+
+    </div>
+</div>
+<!-- ================== Topbar End ================== -->
+
+
+
+<!-- Navbar Start -->
+<div class="container-fluid bg-dark mb-30">
+    <div class="row px-xl-5">
+        <div class="col-lg-9">
+
+            <nav class="navbar navbar-expand-lg  navbar-dark bg-dark py-3 py-lg-0 px-0">
+
+                <!-- Hamburger Button -->
+                <button class="navbar-toggler" type="button"
+                        data-toggle="collapse"
+                        data-target="#navbarCollapse"
+                        aria-controls="navbarCollapse"
+                        aria-expanded="false"
+                        aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <!-- Mobile / Desktop Menu -->
+                <div class="collapse navbar-collapse" id="navbarCollapse">
+
+                    <!-- Left / Main Menu -->
+                    <div class="navbar-nav mr-auto py-0">
+                        <a href="{% url 'home:home' %}" class="nav-item nav-link">
+                            خانه
+                        </a>
+                        <a href="{% url 'home:shop' %}" class="nav-item nav-link">
+                            فروشگاه
+                        </a>
+                        <a href="{% url 'home:contact' %}" class="nav-item nav-link">
+                            تماس با ما
+                        </a>
+                    </div>
+
+                    <!-- Desktop Icons Only -->
+                    <div class="navbar-nav ml-auto py-0 d-none d-lg-flex align-items-center">
+                        <a href="#" class="btn px-0">
+                            <i class="fas fa-heart text-primary"></i>
+                            <span class="badge text-secondary border border-secondary rounded-circle"
+                                  style="padding-bottom:2px;">0</span>
+                        </a>
+                        <a href="#" class="btn px-0 ml-3">
+                            <i class="fas fa-shopping-cart text-primary"></i>
+                            <span class="badge text-secondary border border-secondary rounded-circle"
+                                  style="padding-bottom:2px;">0</span>
+                        </a>
+                    </div>
+
+                </div>
+            </nav>
+
+        </div>
+    </div>
+</div>
+
+
+
+<!-- ===== Dashboard ===== -->
+<div class="container-fluid mt-4 user-dashboard">
+    <div class="row">
+
+        <!-- Sidebar -->
+        <aside class="col-lg-3 col-md-4 mb-4">
+            <div class="dashboard-sidebar">
+
+                <div class="user-info">
+                    <div class="avatar">
+                        {{ request.user.full_name|default:"کاربر" |first }}
+                    </div>
+                    <div class="user-name">
+                        {{ request.user.full_name|default:request.user.phone_number }}
+                    </div>
+                </div>
+
+                <nav class="dashboard-menu">
+                    <a class="menu-item active">
+                        <span>داشبورد</span>
+                    </a>
+                    <a class="menu-item">
+                        <span>سفارش‌های من</span>
+                    </a>
+                    <a class="menu-item">
+                        <span>سبد خرید</span>
+                    </a>
+                    <a class="menu-item">
+                        <span>آدرس‌ها</span>
+                    </a>
+                    <a class="menu-item">
+                        <span>تنظیمات حساب</span>
+                    </a>
+
+                    <form method="post" action="{% url 'accounts:logout_view' %}">
+                        {% csrf_token %}
+                        <button type="submit" class="menu-item logout">
+                            خروج
+                        </button>
+                    </form>
+                </nav>
+
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="col-lg-9 col-md-8">
+
+            <div class="dashboard-header mb-4">
+                <h4>👋 خوش آمدید</h4>
+                <p>پنل مدیریت حساب کاربری شما</p>
+            </div>
+
+            <!-- Account Info -->
+            <div class="info-card mb-4">
+                <h5 class="card-title">اطلاعات حساب</h5>
+
+                <div class="row info-grid">
+                    <div class="col-md-4">
+                        <span class="label">شماره موبایل</span>
+                        <span class="value">{{ request.user.phone_number }}</span>
+                    </div>
+                    <div class="col-md-4">
+                        <span class="label">ایمیل</span>
+                        <span class="value">{{ request.user.email|default:"—" }}</span>
+                    </div>
+                    <div class="col-md-4">
+                        <span class="label">تاریخ عضویت</span>
+                        <span class="value">{{ request.user.date_joined|date:"Y/m/d" }}</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Orders -->
+            <div class="info-card">
+                <h5 class="card-title">آخرین سفارش‌ها</h5>
+                <p class="empty-state">
+                    هنوز سفارشی ثبت نشده است.
+                </p>
+            </div>
+
+        </main>
+    </div>
+</div>
+
+
+<!-- Footer Start -->
+<div class="container-fluid bg-dark text-secondary mt-5 pt-5" dir="rtl">
+    <div class="row px-xl-5 pt-5 text-right">
+
+        <!-- ارتباط با ما -->
+        <div class="col-lg-4 col-md-12 mb-5 pl-3 pl-xl-5">
+            <h5 class="text-secondary text-uppercase mb-4">ارتباط با ما</h5>
+            <p class="mb-4">
+                امید ابزار، مرجع تخصصی فروش انواع ابزارآلات دستی، برقی و اندازه‌گیری
+            </p>
+            <p class="mb-2">
+                <i class="fa fa-map-marker text-primary ml-3"></i>
+                تهران، بازار ابزار، پلاک ۱۲۳
+            </p>
+            <p class="mb-2">
+                <i class="fa fa-envelope text-primary ml-3"></i>
+                info@omidabzar.ir
+            </p>
+            <p class="mb-0">
+                <i class="fa fa-phone text-primary ml-3"></i>
+                ۰۲۱-۱۲۳۴۵۶۷۸
+            </p>
+        </div>
+
+        <div class="col-lg-8 col-md-12">
+            <div class="row">
+
+                <!-- لینک‌های سریع -->
+                <div class="col-md-4 mb-5">
+                    <h5 class="text-secondary text-uppercase mb-4">دسترسی سریع</h5>
+                    <div class="d-flex flex-column justify-content-start">
+                        <a class="text-secondary mb-2" href="#">
+                            <i class="fa fa-angle-left ml-2"></i>صفحه اصلی
+                        </a>
+                        <a class="text-secondary mb-2" href="#">
+                            <i class="fa fa-angle-left ml-2"></i>فروشگاه
+                        </a>
+                        <a class="text-secondary mb-2" href="#">
+                            <i class="fa fa-angle-left ml-2"></i>سبد خرید
+                        </a>
+                        <a class="text-secondary mb-2" href="#">
+                            <i class="fa fa-angle-left ml-2"></i>تسویه حساب
+                        </a>
+                        <a class="text-secondary" href="#">
+                            <i class="fa fa-angle-left ml-2"></i>تماس با ما
+                        </a>
+                    </div>
+                </div>
+
+                <!-- حساب کاربری -->
+                <div class="col-md-4 mb-5">
+                    <h5 class="text-secondary text-uppercase mb-4">حساب کاربری</h5>
+                    <div class="d-flex flex-column justify-content-start">
+                        <a class="text-secondary mb-2" href="#">
+                            <i class="fa fa-angle-left ml-2"></i>ورود
+                        </a>
+                        <a class="text-secondary mb-2" href="#">
+                            <i class="fa fa-angle-left ml-2"></i>ثبت‌نام
+                        </a>
+                        <a class="text-secondary mb-2" href="#">
+                            <i class="fa fa-angle-left ml-2"></i>سفارش‌های من
+                        </a>
+                        <a class="text-secondary" href="#">
+                            <i class="fa fa-angle-left ml-2"></i>پیگیری سفارش
+                        </a>
+                    </div>
+                </div>
+
+                <!-- خبرنامه -->
+                <div class="col-md-4 mb-5">
+                    <h5 class="text-secondary text-uppercase mb-4">خبرنامه</h5>
+                    <p>برای دریافت تخفیف‌ها ایمیل خود را وارد کنید</p>
+                    <form action="#">
+                        <div class="input-group">
+                            <input type="text" class="form-control text-right"
+                                   placeholder="ایمیل شما">
+                            <div class="input-group-append">
+                                <button class="btn btn-primary">عضویت</button>
+                            </div>
+                        </div>
+                    </form>
+
+                    <h6 class="text-secondary text-uppercase mt-4 mb-3">ما را دنبال کنید</h6>
+                    <div class="d-flex">
+                        <a class="btn btn-primary btn-square ml-2" href="#">
+                            <i class="fa fa-instagram"></i>
+                        </a>
+                        <a class="btn btn-primary btn-square ml-2" href="#">
+                            <i class="fa fa-telegram"></i>
+                        </a>
+                        <a class="btn btn-primary btn-square" href="#">
+                            <i class="fa fa-whatsapp"></i>
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- کپی‌رایت -->
+    <div class="row border-top mx-xl-5 py-4"
+         style="border-color: rgba(256, 256, 256, .1) !important;">
+        <div class="col-md-6 px-xl-0 text-center text-md-right">
+            <p class="mb-md-0 text-secondary">
+                © تمامی حقوق برای
+                <a class="text-primary" href="#">امید ابزار</a>
+                محفوظ است.
+            </p>
+        </div>
+        <div class="col-md-6 px-xl-0 text-center text-md-left">
+            <img class="img-fluid" src="" alt="روش‌های پرداخت">
+        </div>
+    </div>
+</div>
+
+<!-- Footer End -->
+
+
+<!-- Back to Top -->
+<a href="#" class="btn btn-primary back-to-top"><i class="fa fa-angle-double-up"></i></a>
+
+
+<!-- JavaScript Libraries -->
+
+
+
+<script src="https://code.jquery.com/jquery-3.4.1.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.0/dist/umd/popper.min.js"></script>
+
+
+
+<!-- Bootstrap -->
+<script src="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/js/bootstrap.min.js"></script>
+
+<script>
+    $(document).on('click', '.navbar-collapse.show .nav-link', function () {
+        $('.navbar-collapse').collapse('hide');
+    });
+</script>
+
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+
+        function bindLiveSearch(inputId, resultsId) {
+            const input = document.getElementById(inputId);
+            const results = document.getElementById(resultsId);
+
+            if (!input || !results) return;
+
+            input.addEventListener("input", function () {
+                const q = this.value.trim();
+
+                if (q.length < 2) {
+                    results.style.display = "none";
+                    results.innerHTML = "";
+                    return;
+                }
+
+                fetch(`/search/ajax/?q=${encodeURIComponent(q)}`)
+                    .then(res => res.json())
+                    .then(data => {
+
+                        if (!Array.isArray(data)) return;
+
+                        results.innerHTML = "";
+
+                        if (data.length === 0) {
+                            results.innerHTML = `
+                            <div class="search-empty">محصولی یافت نشد</div>
+                        `;
+                        } else {
+                            data.forEach(p => {
+                                results.innerHTML += `
+                                <a href="${p.url}" class="search-item">
+                                    <div class="search-text">
+                                        <div class="search-name">${p.name}</div>
+                                        <div class="search-price">
+                                            ${p.price.toLocaleString()} تومان
+                                        </div>
+                                    </div>
+                                    <img src="${p.image}" alt="">
+                                </a>
+                            `;
+                            });
+                        }
+
+                        results.style.display = "block";
+                    })
+                    .catch(() => {
+                        results.style.display = "none";
+                    });
+            });
+        }
+
+        bindLiveSearch("live-search-input", "live-search-results");
+        bindLiveSearch("live-search-input-mobile", "live-search-results-mobile");
+
+    });
+</script>
+
+
+<script src="{% static 'lib/easing/easing.min.js' %}"></script>
+<script src="{% static 'lib/owlcarousel/owl.carousel.min.js' %}"></script>
+
+<!-- Contact Javascript File -->
+<script src="{% static 'mail/jqBootstrapValidation.min.js' %}"></script>
+<script src="{% static 'mail/contact.js' %}"></script>
+
+<!-- Template Javascript -->
+<script src="{% static 'js/main.js' %}"></script>
+
+
+<script>
+    $(document).on('click', '.navbar-collapse.show .nav-link', function () {
+        $('.navbar-collapse').collapse('hide');
+    });
+</script>
+
+
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+
+        function bindLiveSearch(inputId, resultsId) {
+            const input = document.getElementById(inputId);
+            const results = document.getElementById(resultsId);
+
+            if (!input || !results) return;
+
+            input.addEventListener("input", function () {
+                const q = this.value.trim();
+
+                if (q.length < 2) {
+                    results.style.display = "none";
+                    results.innerHTML = "";
+                    return;
+                }
+
+                fetch(`/search/ajax/?q=${encodeURIComponent(q)}`)
+                    .then(res => res.json())
+                    .then(data => {
+
+                        if (!Array.isArray(data)) return;
+
+                        results.innerHTML = "";
+
+                        if (data.length === 0) {
+                            results.innerHTML = `
+                            <div class="search-empty">محصولی یافت نشد</div>
+                        `;
+                        } else {
+                            data.forEach(p => {
+                                results.innerHTML += `
+                                <a href="${p.url}" class="search-item">
+                                    <div class="search-text">
+                                        <div class="search-name">${p.name}</div>
+                                        <div class="search-price">
+                                            ${p.price.toLocaleString()} تومان
+                                        </div>
+                                    </div>
+                                    <img src="${p.image}" alt="">
+                                </a>
+                            `;
+                            });
+                        }
+
+                        results.style.display = "block";
+                    })
+                    .catch(() => {
+                        results.style.display = "none";
+                    });
+            });
+        }
+
+        bindLiveSearch("live-search-input", "live-search-results");
+        bindLiveSearch("live-search-input-mobile", "live-search-results-mobile");
+
+    });
+</script>
+</body>
+
+</html>
